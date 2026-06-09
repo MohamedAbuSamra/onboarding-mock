@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulse Demo Environment</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+          spacing: { 'container-padding': '40px', gutter: '24px', 'card-gap': '32px' },
+          fontFamily: { display: ['Plus Jakarta Sans'], button: ['Plus Jakarta Sans'], 'label-caps': ['Plus Jakarta Sans'] },
+          fontSize: {
+            display: ['42px', { lineHeight: '1.1', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '1.2', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '1.3', fontWeight: '600' }],
+            'label-caps': ['12px', { letterSpacing: '0.05em', fontWeight: '700' }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .module-panel { display: none; animation: fadeIn .3s ease; }
+    .module-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-layout text-text-main min-h-screen flex flex-col">
+
+  <!-- Demo mode banner -->
+  <div class="demo-banner text-white px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 text-sm sticky top-0 z-[60]">
+    <span class="flex items-center gap-2 font-semibold">
+      <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1">science</span>
+      DEMO ENVIRONMENT
+    </span>
+    <span class="text-white/80 hidden sm:inline">|</span>
+    <span class="text-white/90 text-xs sm:text-sm">Mock data only — no real patient records. All flows are simulated.</span>
+    <a href="../index.html" class="ml-2 text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full transition-colors">← Exit Demo</a>
+  </div>
+
+  <header class="bg-card shadow-sm flex justify-between items-center px-6 lg:px-10 py-4 sticky top-[42px] z-50 border-b border-border">
+    <div class="flex items-center gap-3">
+      <div class="font-headline-md font-bold text-primary">Pulse Pharmacy Systems</div>
+      <span class="hidden sm:inline text-xs bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">SANDBOX</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="hidden md:inline text-xs text-on-surface-variant" id="demoPharmacyName">Demo Pharmacy — Westside</span>
+      <button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full">help</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="hidden lg:flex flex-col border-r border-outline-variant bg-surface-container-low w-64 p-6 shrink-0">
+      <div class="mb-6">
+        <p class="text-xs text-on-surface-variant mb-1">Logged in as</p>
+        <p class="font-bold text-sm text-primary">Dr. Sarah Chen (Demo)</p>
+      </div>
+      <nav class="space-y-1 flex-1" id="demoNav"></nav>
+      <div class="mt-6 p-4 bg-primary/5 rounded-xl border border-primary/20 text-xs text-on-surface-variant">
+        <p class="font-bold text-primary mb-1">Demo Dataset</p>
+        <p>142 mock patients · 4,812 SKUs · 3 terminals</p>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto">
+      <div class="max-w-[1280px] mx-auto px-6 lg:px-container-padding py-8 lg:py-12">
+
+        <!-- ONBOARDING FLOW -->
+        <section class="module-panel active" data-module="onboarding" id="panel-onboarding">
+          <div class="mb-8" id="onboardingProgress">
+            <div class="flex justify-between mb-2">
+              <span class="font-label-caps text-label-caps text-primary" id="obStepLabel">Step 1 of 4 — Inventory</span>
+              <span class="text-sm text-on-surface-variant" id="obPercent">25%</span>
+            </div>
+            <div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full progress-fill transition-all duration-500" id="obBar" style="width:25%"></div>
+            </div>
+          </div>
+
+          <div id="obSteps">
+            <div class="ob-step" data-ob="0">
+              <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Inventory Management</h1>
+              <p class="text-on-surface-variant mb-6 max-w-2xl">Demo: Connect mock shelving data. Sample stock from <strong>Central Dispensary (Demo)</strong>.</p>
+              <div class="grid xl:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl border border-outline-variant/30 shadow-sm space-y-4">
+                  <h3 class="font-bold">Demo stock preview</h3>
+                  <div id="demoInventoryList" class="space-y-2 text-sm"></div>
+                </div>
+                <div class="bg-surface-container p-6 rounded-xl">
+                  <p class="text-xs font-bold text-primary mb-2">MOCK ALERT</p>
+                  <p class="font-bold">Atorvastatin 20mg — 3-day supply</p>
+                  <p class="text-xs text-on-surface-variant mt-2">AI prediction (demo): reorder suggested</p>
+                  <button class="mt-4 px-4 py-2 btn-gradient rounded-full text-sm font-bold demo-action" data-toast="Demo order placed for 500 units">Place Demo Order</button>
+                </div>
+              </div>
+            </div>
+            <div class="ob-step hidden" data-ob="1">
+              <h1 class="font-headline-lg text-headline-lg text-primary mb-2">Configure POS (Demo)</h1>
+              <p class="text-on-surface-variant mb-6">Terminal <strong>POS-DEMO-01</strong> with mock insurance API.</p>
+              <div class="bg-white p-6 rounded-xl border border-outline-variant/30 max-w-lg">
+                <label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase">Terminal ID</label>
+                <input class="w-full border border-outline-variant rounded-lg p-3 mb-4" value="POS-DEMO-01" readonly/>
+                <div class="p-4 bg-surface-container-low rounded-lg text-sm">
+                  <p class="font-bold mb-2">Last demo transaction</p>
+                  <p>Patient: <span class="text-primary">Jane Doe (MOCK-0042)</span></p>
+                  <p>Rx: Lisinopril 10mg — Co-pay: $4.00 (simulated)</p>
+                </div>
+              </div>
+            </div>
+            <div class="ob-step hidden" data-ob="2">
+              <h1 class="font-headline-lg text-headline-lg text-primary mb-2">P2P Marketplace (Demo)</h1>
+              <p class="text-on-surface-variant mb-6">Browse mock listings from 12 demo pharmacies.</p>
+              <div class="grid md:grid-cols-2 gap-4" id="demoMarketplaceList"></div>
+            </div>
+            <div class="ob-step hidden" data-ob="3">
+              <div class="text-center py-12">
+                <span class="material-symbols-outlined text-6xl text-primary mb-4" style="font-variation-settings:'FILL' 1">celebration</span>
+                <h2 class="font-headline-lg text-primary mb-2">Demo Setup Complete</h2>
+                <p class="text-on-surface-variant mb-6">Explore Inventory, POS, and Marketplace with mock data.</p>
+                <button class="px-8 py-3 bg-primary text-on-primary rounded-xl font-semibold" data-action="finish-onboarding">Explore Demo Dashboard</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-8" id="obNav">
+            <button class="px-6 py-3 border border-secondary text-secondary rounded-lg font-semibold" data-action="ob-back">Back</button>
+            <button class="px-8 py-3 btn-gradient rounded-full font-bold" data-action="ob-next">Continue</button>
+          </div>
+        </section>
+
+        <!-- INVENTORY MODULE -->
+        <section class="module-panel" data-module="inventory" id="panel-inventory">
+          <h1 class="font-headline-lg text-primary mb-2">Inventory — Demo</h1>
+          <p class="text-on-surface-variant mb-6">Live mock feed from Central Dispensary (Demo)</p>
+          <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-xl border border-outline-variant/30"><p class="text-xs text-outline uppercase font-bold">Active SKUs</p><p class="text-3xl font-bold text-primary">4,812</p></div>
+            <div class="bg-white p-5 rounded-xl border border-outline-variant/30"><p class="text-xs text-outline uppercase font-bold">Low Stock Items</p><p class="text-3xl font-bold text-secondary">7</p></div>
+            <div class="bg-pulse-gradient text-white p-5 rounded-xl"><p class="text-xs opacity-80 uppercase font-bold">Restock Alert</p><p class="text-lg font-bold">Atorvastatin Low</p></div>
+          </div>
+          <div class="bg-white rounded-xl border border-outline-variant/30 overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-surface-container-low text-left"><tr><th class="p-4">Drug</th><th class="p-4">SKU</th><th class="p-4">Qty</th><th class="p-4">Status</th></tr></thead>
+              <tbody id="inventoryTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- POS MODULE -->
+        <section class="module-panel" data-module="pos" id="panel-pos">
+          <h1 class="font-headline-lg text-primary mb-2">Point of Sale — Demo</h1>
+          <p class="text-on-surface-variant mb-6">Simulated checkout with mock patient records</p>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-outline-variant/30">
+              <h3 class="font-bold mb-4">New Demo Sale</h3>
+              <select id="demoPatient" class="w-full border border-outline-variant rounded-lg p-3 mb-4"></select>
+              <button class="w-full py-3 btn-gradient rounded-full font-bold demo-action" data-toast="Demo sale completed — receipt MOCK-RX-8841">Process Demo Checkout</button>
+            </div>
+            <div class="bg-surface-container p-6 rounded-xl">
+              <h3 class="font-bold mb-4">Recent Demo Transactions</h3>
+              <div id="posTransactions" class="space-y-3 text-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MARKETPLACE MODULE -->
+        <section class="module-panel" data-module="marketplace" id="panel-marketplace">
+          <h1 class="font-headline-lg text-primary mb-2">P2P Marketplace — Demo</h1>
+          <p class="text-on-surface-variant mb-6">Mock pharmacy network — 12 demo partners</p>
+          <div class="grid md:grid-cols-2 gap-4" id="marketplaceGrid"></div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section class="module-panel" data-module="dashboard" id="panel-dashboard">
+          <h1 class="font-headline-lg text-primary mb-2">Demo Dashboard</h1>
+          <p class="text-on-surface-variant mb-8">Overview of your sandbox ecosystem</p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-outline-variant/30 cursor-pointer hover:shadow-md transition-shadow" data-goto="inventory">
+              <span class="material-symbols-outlined text-primary text-3xl mb-3">inventory_2</span>
+              <h3 class="font-bold">Inventory</h3><p class="text-sm text-on-surface-variant mt-1">4,812 mock SKUs tracked</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-outline-variant/30 cursor-pointer hover:shadow-md transition-shadow" data-goto="pos">
+              <span class="material-symbols-outlined text-primary text-3xl mb-3">point_of_sale</span>
+              <h3 class="font-bold">POS</h3><p class="text-sm text-on-surface-variant mt-1">3 demo terminals active</p>
+            </div>
+            <div class="bg-pulse-gradient text-white p-6 rounded-xl cursor-pointer hover:shadow-md transition-shadow" data-goto="marketplace">
+              <span class="material-symbols-outlined text-3xl mb-3">storefront</span>
+              <h3 class="font-bold">Marketplace</h3><p class="text-sm text-white/80 mt-1">12 demo pharmacies connected</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="demoToast" class="hidden fixed bottom-6 right-6 bg-inverse-surface text-white px-5 py-3 rounded-xl shadow-xl text-sm z-[70] max-w-xs"></div>
+
+  <script src="demo.js"></script>
+</body>
+</html>

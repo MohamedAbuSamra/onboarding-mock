@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="light ltr optional-setup-page" lang="en" data-active-tab="profile">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Optional Setup — Pulse Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'primary-dark': '#008e7d',
+            'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', 'border-card': '#e2e8f0', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen optional-setup-page text-text-main" data-active-tab="profile">
+
+  <header class="optional-setup-bar">
+    <a href="onboarding-complete.html" class="optional-setup-bar__back">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+      Back
+    </a>
+    <span class="optional-setup-bar__label">Optional setup</span>
+  </header>
+
+  <main class="settings-page py-6 px-4 sm:px-6 lg:px-8">
+    <h1 class="settings-page-title">Settings</h1>
+
+    <div class="settings-layout">
+      <aside class="settings-sidebar-card">
+        <label class="settings-search">
+          <span class="material-symbols-outlined text-text-secondary text-lg">search</span>
+          <input type="search" placeholder="Search settings..." aria-label="Search settings"/>
+        </label>
+        <nav class="settings-nav" aria-label="Settings navigation">
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">tune</span> General Settings</a>
+          <button type="button" class="settings-nav-item active" data-setup-tab="profile" aria-current="page">
+            <span class="material-symbols-outlined text-lg">local_pharmacy</span>
+            Pharmacy Profile
+          </button>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">inventory_2</span> Inventory Configuration</a>
+          <button type="button" class="settings-nav-item" data-setup-tab="pos">
+            <span class="material-symbols-outlined text-lg">point_of_sale</span>
+            POS Settings
+          </button>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">extension</span> Add-ons Management</a>
+          <a href="offboarding.html" class="settings-nav-item settings-nav-item--danger">
+            <span class="material-symbols-outlined text-lg">cancel</span>
+            Cancel Subscription
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Pharmacy Profile -->
+      <section class="settings-content-card setup-tab-panel active" data-panel="profile">
+        <div class="settings-page-header">
+          <div class="settings-page-header__icon">
+            <span class="material-symbols-outlined text-white text-xl">local_pharmacy</span>
+          </div>
+          <div>
+            <h2 class="settings-page-header__title">Pharmacy Information</h2>
+            <p class="settings-page-header__subtitle">Complete your profile for marketplace listings and rewards</p>
+          </div>
+        </div>
+
+        <div class="profile-setup">
+          <div class="profile-info-banner">
+            <span class="material-symbols-outlined">info</span>
+            <p>Required for P2P marketplace, rewards, and subscription features. Prefilled from your registration.</p>
+          </div>
+
+          <div class="inv-settings-card profile-form-card">
+            <div class="profile-top-grid">
+              <div class="profile-logo-zone">
+                <label class="pulse-label">Pharmacy Logo</label>
+                <button type="button" class="profile-logo-upload">
+                  <span class="material-symbols-outlined">image</span>
+                  <span class="profile-logo-upload-title">Upload Logo</span>
+                  <span class="profile-logo-upload-hint">Recommended: 512×512px</span>
+                </button>
+              </div>
+              <div class="profile-registry-fields">
+                <label class="pulse-field">
+                  <span class="pulse-label">Trade Registry Number</span>
+                  <input type="text" class="pulse-input rounded-full" placeholder="Enter trade registry"/>
+                </label>
+                <label class="pulse-field">
+                  <span class="pulse-label">VAT / Tax Number</span>
+                  <input type="text" class="pulse-input rounded-full" placeholder="Enter VAT number"/>
+                </label>
+                <label class="pulse-field">
+                  <span class="pulse-label">Pharmacy Legal Name</span>
+                  <input type="text" class="pulse-input rounded-full profile-field-prefilled" id="profileLegalName" value="Al Shifa Pharmacy"/>
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-form-grid">
+              <div class="profile-form-row-group">
+                <div class="inv-settings-form-row">
+                  <div class="inv-settings-form-cell">
+                    <label class="pulse-label">Pharmacy Name <span class="profile-required">*</span></label>
+                  </div>
+                  <div class="inv-settings-form-cell">
+                    <label class="pulse-label">Email <span class="profile-required">*</span></label>
+                  </div>
+                </div>
+                <div class="inv-settings-form-row inv-settings-form-row--controls">
+                  <div class="inv-settings-form-cell">
+                    <input type="text" class="pulse-input rounded-full profile-field-prefilled" id="profilePharmacyName" value="Al Shifa Pharmacy"/>
+                  </div>
+                  <div class="inv-settings-form-cell">
+                    <input type="email" class="pulse-input rounded-full profile-field-prefilled" id="profileEmail" value="pharmacist@alshifa.sa"/>
+                  </div>
+                </div>
+              </div>
+
+              <label class="pulse-field profile-phone-group">
+                <span class="pulse-label">Phone <span class="profile-required">*</span></span>
+                <div class="pulse-input-group">
+                  <span class="pulse-input-prefix">+966</span>
+                  <input type="tel" class="pulse-input" placeholder="5XXXXXXXX"/>
+                </div>
+              </label>
+
+              <div class="profile-form-row-group">
+                <div class="inv-settings-form-row">
+                  <div class="inv-settings-form-cell"><label class="pulse-label">Country</label></div>
+                  <div class="inv-settings-form-cell"><label class="pulse-label">City</label></div>
+                </div>
+                <div class="inv-settings-form-row inv-settings-form-row--controls">
+                  <div class="inv-settings-form-cell"><select class="pulse-select rounded-full"><option selected>Saudi Arabia</option></select></div>
+                  <div class="inv-settings-form-cell"><input type="text" class="pulse-input rounded-full" placeholder="City"/></div>
+                </div>
+              </div>
+
+              <label class="pulse-field profile-form-full">
+                <span class="pulse-label">Address <span class="profile-required">*</span></span>
+                <textarea class="pulse-textarea rounded-2xl" rows="3" placeholder="Street, building, district"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="inv-settings-card profile-general-card">
+            <h3 class="profile-section-subtitle">General Settings</h3>
+            <div class="profile-form-row-group">
+              <div class="inv-settings-form-row">
+                <div class="inv-settings-form-cell"><label class="pulse-label">Language</label></div>
+                <div class="inv-settings-form-cell"><label class="pulse-label">Currency</label></div>
+              </div>
+              <div class="inv-settings-form-row inv-settings-form-row--controls">
+                <div class="inv-settings-form-cell"><select class="pulse-select rounded-full"><option selected>English</option><option>العربية</option></select></div>
+                <div class="inv-settings-form-cell"><select class="pulse-select rounded-full"><option selected>SAR</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inv-settings-footer">
+            <button type="button" class="btn-gradient px-8 py-3 font-bold" data-action="save-profile">Save profile</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- POS Settings -->
+      <section class="settings-content-card setup-tab-panel" data-panel="pos">
+        <div class="settings-page-header">
+          <div class="settings-page-header__icon">
+            <span class="material-symbols-outlined text-white text-xl">point_of_sale</span>
+          </div>
+          <div>
+            <h2 class="settings-page-header__title">Point of Sale</h2>
+            <p class="settings-page-header__subtitle">Configure your register — defaults are ready out of the box</p>
+          </div>
+        </div>
+
+        <div class="pos-setup">
+          <div class="inv-onboarding-card mb-6">
+            <section class="inv-onboarding-main">
+              <span class="inv-setup-badge">POS Setup</span>
+              <h2 class="inv-setup-title text-xl font-bold text-text-main mb-2">Your register is ready to sell</h2>
+              <p class="text-sm text-text-secondary mb-4">Open a shift, scan products, and process sales. Stock updates automatically from inventory.</p>
+              <button type="button" class="btn-gradient px-6 py-3 font-bold rounded-full text-sm" data-action="open-pos">Open Point of Sale</button>
+              <div class="reward-callout w-full mt-5 reward-callout--pos">
+                <div class="reward-callout-content">
+                  <div class="reward-callout-icon"><span class="material-symbols-outlined text-lg text-orange-600">redeem</span></div>
+                  <div class="reward-callout-body-grow">
+                    <span class="reward-callout-label">POS Reward</span>
+                    <p class="reward-callout-title">Get <span class="reward-callout-amount">50 SAR</span> after <strong>5 POS transactions</strong></p>
+                    <div class="reward-callout-progress">
+                      <div class="reward-callout-progress-meta"><span>Progress</span><span>0 / 5</span></div>
+                      <div class="reward-callout-progress-track"><div class="reward-callout-progress-fill" style="width:0%"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="pos-defaults-note">
+            <span class="material-symbols-outlined">auto_awesome</span>
+            <div>
+              <p class="pos-defaults-note-title">Ready out of the box</p>
+              <p>Default cashier, payment methods, and delivery fee are already created. Adjust below if needed.</p>
+            </div>
+          </div>
+
+          <div class="inv-settings-card">
+            <div class="pos-toggle-list">
+              <div class="inv-settings-toggle-row">
+                <div>
+                  <p class="inv-settings-toggle-label">FEFO (First Expired, First Out)</p>
+                  <p class="inv-settings-toggle-hint">Sell products closest to expiry first</p>
+                </div>
+                <label class="inv-settings-toggle"><input type="checkbox" checked/><span class="inv-settings-toggle-track"></span></label>
+              </div>
+              <div class="inv-settings-toggle-row">
+                <div>
+                  <p class="inv-settings-toggle-label">Auto Print Receipt</p>
+                  <p class="inv-settings-toggle-hint">Print receipt automatically after each sale</p>
+                </div>
+                <label class="inv-settings-toggle"><input type="checkbox" checked/><span class="inv-settings-toggle-track"></span></label>
+              </div>
+              <div class="inv-settings-toggle-row">
+                <div>
+                  <p class="inv-settings-toggle-label">Hide Expired Products</p>
+                  <p class="inv-settings-toggle-hint">Prevent selling expired batches at POS</p>
+                </div>
+                <label class="inv-settings-toggle"><input type="checkbox" checked/><span class="inv-settings-toggle-track"></span></label>
+              </div>
+            </div>
+
+            <div class="profile-form-row-group mt-6">
+              <div class="inv-settings-form-row">
+                <div class="inv-settings-form-cell"><label class="pulse-label">Shift mode</label></div>
+                <div class="inv-settings-form-cell"><label class="pulse-label">Default payment</label></div>
+              </div>
+              <div class="inv-settings-form-row inv-settings-form-row--controls">
+                <div class="inv-settings-form-cell">
+                  <div class="pos-segment-control">
+                    <button type="button" class="pos-segment-btn pos-segment-btn--active">Open shift</button>
+                    <button type="button" class="pos-segment-btn">Quick sale</button>
+                  </div>
+                </div>
+                <div class="inv-settings-form-cell"><select class="pulse-select rounded-full"><option selected>Cash</option><option>Card</option></select></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inv-settings-footer">
+            <button type="button" class="btn-gradient px-8 py-3 font-bold" data-action="save-pos">Save POS settings</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="setupToast" class="onboarding-toast hidden" role="status"></div>
+  <script src="optional-setup.js"></script>
+</body>
+</html>

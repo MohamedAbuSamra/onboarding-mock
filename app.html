@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="light ltr" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulse — Live workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'primary-dark': '#008e7d',
+            'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', 'border-card': '#e2e8f0', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col bg-layout text-text-main">
+
+  <div class="concept-banner concept-banner--deferred" role="status">
+    <span class="material-symbols-outlined text-base shrink-0" style="font-variation-settings:'FILL' 1">schedule</span>
+    <div class="min-w-0">
+      <strong>Deferred onboarding</strong> — you chose “I'll Set Up Later.” Pulse will prompt you in context when you open each module.
+      <span class="concept-banner__note">This is <em>not</em> offboarding (leaving Pulse).</span>
+    </div>
+    <a href="onboarding.html" class="concept-banner__cta shrink-0">Resume guided setup</a>
+  </div>
+
+  <header class="app-header">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-pulse-gradient flex items-center justify-center p-1.5 shrink-0">
+        <img src="assets/pulse-icon.svg" alt="" class="w-full h-full object-contain" aria-hidden="true"/>
+      </div>
+      <div class="min-w-0">
+        <p class="font-bold text-sm text-text-main truncate" id="appPharmacyName">Al Noor Pharmacy</p>
+        <p class="text-xs text-text-secondary">Live workspace</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="offboarding.html" class="app-header-link text-xs hidden sm:inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">cancel</span>
+        Cancel Subscription
+      </a>
+      <a href="index.html" class="text-xs text-text-secondary hover:text-primary px-2 py-1">Welcome</a>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <aside class="app-sidebar hidden lg:flex">
+      <nav class="space-y-1 flex-1" id="appNav" aria-label="Main navigation"></nav>
+      <div class="setup-progress-card" id="setupProgressCard">
+        <p class="text-xs font-bold text-primary mb-1">Setup progress</p>
+        <p class="text-2xl font-bold text-text-main mb-1" id="setupProgressLabel">0 / 3</p>
+        <div class="setup-progress-track mb-2">
+          <div class="setup-progress-fill" id="setupProgressBar" style="width:0%"></div>
+        </div>
+        <p class="text-xs text-text-secondary leading-relaxed">Inventory required · Profile &amp; POS optional</p>
+      </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto">
+      <div class="max-w-[1060px] mx-auto px-6 py-8">
+
+        <!-- Dashboard -->
+        <section class="app-panel active" data-panel="dashboard">
+          <h1 class="text-2xl font-bold text-text-main mb-1">Dashboard</h1>
+          <p class="text-sm text-text-secondary mb-6">Welcome back — complete setup to unlock rewards and full live use.</p>
+
+          <div class="reward-callout w-full mb-6" role="status">
+            <div class="reward-callout-content">
+              <div class="reward-callout-icon" aria-hidden="true">
+                <span class="material-symbols-outlined text-lg text-orange-600">redeem</span>
+              </div>
+              <div class="reward-callout-body">
+                <span class="reward-callout-label">Onboarding rewards</span>
+                <p class="reward-callout-title">Up to <span class="reward-callout-amount">150 SAR</span> when you finish live setup</p>
+                <p class="reward-callout-desc">100 SAR inventory upload · 50 SAR after 5 POS sales — same checklist as live Pulse dashboard.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <button type="button" class="app-module-card" data-goto="inventory">
+              <span class="material-symbols-outlined text-primary text-3xl mb-2" style="font-variation-settings:'FILL' 1">inventory_2</span>
+              <h2 class="font-bold text-sm">Inventory</h2>
+              <p class="text-xs text-text-secondary mt-1" id="dashInventoryStatus">Not configured — tap to start</p>
+            </button>
+            <button type="button" class="app-module-card" data-goto="profile">
+              <span class="material-symbols-outlined text-primary text-3xl mb-2" style="font-variation-settings:'FILL' 1">local_pharmacy</span>
+              <h2 class="font-bold text-sm">Pharmacy profile</h2>
+              <p class="text-xs text-text-secondary mt-1" id="dashProfileStatus">Incomplete — required for P2P</p>
+            </button>
+            <button type="button" class="app-module-card" data-goto="pos">
+              <span class="material-symbols-outlined text-primary text-3xl mb-2" style="font-variation-settings:'FILL' 1">point_of_sale</span>
+              <h2 class="font-bold text-sm">Point of Sale</h2>
+              <p class="text-xs text-text-secondary mt-1" id="dashPosStatus">Waiting on inventory</p>
+            </button>
+          </div>
+
+          <article class="concept-compare-card">
+            <h3 class="font-bold text-sm text-text-main mb-2">Onboarding vs offboarding</h3>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <p class="font-semibold text-primary mb-1">Onboarding (you are here)</p>
+                <p class="text-text-secondary text-xs leading-relaxed">Getting live: profile, inventory, POS. Skip = deferred prompts per page — still onboarding.</p>
+              </div>
+              <div>
+                <p class="font-semibold text-red-700 mb-1">Offboarding (leaving Pulse)</p>
+                <p class="text-text-secondary text-xs leading-relaxed">Starts in Settings → Subscription &amp; Billing → <strong>Cancel Renewal</strong>. After period end, live app suspends access (<code class="text-xs">/dashboard/subscription-expired</code>).</p>
+                <div class="flex flex-wrap gap-3 mt-2">
+                  <a href="offboarding.html" class="inline-flex items-center gap-1 text-xs font-bold text-red-700 hover:underline">
+                    Cancel Subscription
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </a>
+                  <a href="delete-account.html" class="inline-flex items-center gap-1 text-xs font-bold text-red-900 hover:underline">
+                    Delete My Account
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Inventory — contextual trigger -->
+        <section class="app-panel" data-panel="inventory">
+          <div id="inventoryTrigger" class="contextual-trigger">
+            <div class="inv-onboarding-card">
+              <section class="inv-onboarding-main">
+                <span class="inv-onboarding-badge">Inventory Setup</span>
+                <h2 class="inv-onboarding-title">Upload your stock to go live</h2>
+                <p class="inv-onboarding-lead">Triggered because you skipped guided onboarding and have no inventory yet — same as live <strong>FirstTimeSetup</strong> on Inventory v2.</p>
+                <div class="flex flex-wrap gap-3 mt-4">
+                  <button type="button" class="btn-gradient px-6 py-3 font-bold rounded-full text-sm" data-action="complete-inventory">Upload inventory</button>
+                  <a href="onboarding.html?step=inventory" class="btn-outline px-6 py-3 font-semibold text-sm rounded-full">Open full setup wizard</a>
+                </div>
+                <div class="reward-callout w-full mt-5">
+                  <div class="reward-callout-content">
+                    <div class="reward-callout-icon"><span class="material-symbols-outlined text-lg text-orange-600">redeem</span></div>
+                    <div class="reward-callout-body">
+                      <span class="reward-callout-label">Welcome Reward</span>
+                      <p class="reward-callout-title">Get <span class="reward-callout-amount">100 SAR</span> when you upload your inventory</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <aside class="inv-onboarding-aside">
+                <h3 class="inv-onboarding-aside-title">What happens next</h3>
+                <ul class="inv-onboarding-aside-list">
+                  <li><span class="material-symbols-outlined">upload_file</span> Import spreadsheet or add manually</li>
+                  <li><span class="material-symbols-outlined">warehouse</span> Warehouses &amp; smart re-stock</li>
+                  <li><span class="material-symbols-outlined">storefront</span> P2P marketplace unlocks</li>
+                </ul>
+              </aside>
+            </div>
+          </div>
+          <div id="inventoryReady" class="hidden">
+            <h1 class="text-2xl font-bold mb-2">Inventory</h1>
+            <p class="text-sm text-text-secondary mb-4">Live stock view — setup complete.</p>
+            <div class="bg-card border border-border-card rounded-2xl p-6 text-sm text-text-secondary">Your products, batches, and warehouse settings would appear here (live: <code>/v2/inventory</code>).</div>
+          </div>
+        </section>
+
+        <!-- Profile — contextual trigger -->
+        <section class="app-panel" data-panel="profile">
+          <div id="profileTrigger" class="contextual-trigger">
+            <div class="bg-card border border-border-card rounded-2xl p-6 shadow-sm max-w-2xl">
+              <div class="flex items-start gap-3 mb-4">
+                <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings:'FILL' 1">local_pharmacy</span>
+                <div>
+                  <h2 class="text-xl font-bold text-text-main">Complete pharmacy profile</h2>
+                  <p class="text-sm text-text-secondary mt-1">Triggered when profile is incomplete — same as live <strong>CompleteProfile</strong> dialog from dashboard rewards or P2P.</p>
+                </div>
+              </div>
+              <p class="text-xs text-text-secondary mb-4 p-3 rounded-xl bg-layout border border-border">Required for rewards, marketplace listings, and subscription features (live: <code>onboardingRedirect</code> guard checks name, address, GPS).</p>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" class="btn-gradient px-6 py-2.5 font-bold rounded-full text-sm" data-action="complete-profile">Complete profile</button>
+                <a href="onboarding.html?step=profile" class="btn-outline px-6 py-2.5 font-semibold text-sm rounded-full">Open in wizard</a>
+              </div>
+            </div>
+          </div>
+          <div id="profileReady" class="hidden">
+            <h1 class="text-2xl font-bold mb-2">Pharmacy profile</h1>
+            <p class="text-sm text-text-secondary">Pharmacy information &amp; general settings saved.</p>
+          </div>
+        </section>
+
+        <!-- POS — contextual trigger -->
+        <section class="app-panel" data-panel="pos">
+          <div id="posBlocked" class="contextual-trigger hidden">
+            <div class="inv-setup-banner mb-4">
+              <span class="material-symbols-outlined">info</span>
+              <p>Inventory onboarding must be completed first. POS needs live products from step 1.</p>
+            </div>
+          </div>
+          <div id="posTrigger" class="contextual-trigger">
+            <div class="inv-onboarding-card">
+              <section class="inv-onboarding-main">
+                <span class="inv-onboarding-badge">POS Setup</span>
+                <h2 class="inv-onboarding-title">Your register is ready to sell</h2>
+                <p class="inv-onboarding-lead">Triggered when you open POS with inventory ready — mirrors POS landing + tour in live app.</p>
+                <button type="button" class="btn-gradient px-6 py-3 font-bold rounded-full text-sm mt-4" data-action="complete-pos">Open Point of Sale</button>
+                <div class="reward-callout w-full mt-5 reward-callout--pos">
+                  <div class="reward-callout-content">
+                    <div class="reward-callout-icon"><span class="material-symbols-outlined text-lg text-orange-600">redeem</span></div>
+                    <div class="reward-callout-body-grow">
+                      <span class="reward-callout-label">POS Reward</span>
+                      <p class="reward-callout-title">Get <span class="reward-callout-amount">50 SAR</span> after <strong>5 POS transactions</strong></p>
+                      <div class="reward-callout-progress">
+                        <div class="reward-callout-progress-meta"><span>Progress</span><span id="appPosProgress">0 / 5</span></div>
+                        <div class="reward-callout-progress-track"><div class="reward-callout-progress-fill" id="appPosBar" style="width:0%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div id="posReady" class="hidden">
+            <h1 class="text-2xl font-bold mb-2">Point of Sale</h1>
+            <p class="text-sm text-text-secondary">Register active — live: <code>/pos</code></p>
+          </div>
+        </section>
+
+        <!-- Settings stub with offboarding link -->
+        <section class="app-panel" data-panel="settings">
+          <h1 class="text-2xl font-bold mb-2">Settings</h1>
+          <p class="text-sm text-text-secondary mb-6">Live: subscription &amp; billing at <code>/settings/subscription-billing</code></p>
+          <div class="grid gap-4 max-w-lg">
+            <a href="onboarding.html" class="settings-link-card">
+              <span class="material-symbols-outlined text-primary">rocket_launch</span>
+              <div><p class="font-bold text-sm">Guided onboarding</p><p class="text-xs text-text-secondary">Resume full setup wizard</p></div>
+            </a>
+            <a href="offboarding.html" class="settings-link-card settings-link-card--danger">
+              <span class="material-symbols-outlined">cancel</span>
+              <div><p class="font-bold text-sm">Cancel Subscription</p><p class="text-xs text-text-secondary">Stop renewal — access until billing period ends</p></div>
+            </a>
+            <a href="delete-account.html" class="settings-link-card settings-link-card--delete">
+              <span class="material-symbols-outlined">person_off</span>
+              <div><p class="font-bold text-sm">Delete My Account</p><p class="text-xs text-text-secondary">Permanently remove pharmacy workspace and data</p></div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="appToast" class="app-toast hidden" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

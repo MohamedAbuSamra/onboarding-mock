@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pulse Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', 'border-card': '#e2e8f0', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+          spacing: { 'container-padding': '40px', gutter: '24px', 'card-gap': '32px' },
+          fontSize: {
+            display: ['2.75rem', { lineHeight: '1.1', fontWeight: '700' }],
+            'headline-lg': ['2rem', { fontWeight: '700' }],
+            'headline-md': ['1.5rem', { fontWeight: '600' }],
+            'label-caps': ['11px', { letterSpacing: '0.08em', fontWeight: '700' }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-layout text-text-main min-h-screen flex flex-col tonal-layer">
+
+  <header class="bg-card/90 backdrop-blur border-b border-border sticky top-0 z-50">
+    <div class="flex justify-between items-center px-6 lg:px-10 py-4">
+      <a href="index.html" class="flex items-center gap-2 text-primary font-bold text-sm hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined text-lg">arrow_back</span>
+        Back
+      </a>
+      <button type="button" class="btn-text-demo text-sm font-semibold whitespace-nowrap" data-action="skip">Skip</button>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto min-w-0">
+      <div class="onboarding-shell max-w-[1100px] mx-auto px-6 lg:px-10 py-8 lg:py-10 pb-28">
+
+        <!-- Inventory onboarding only — live FirstTimeSetup + configuration -->
+        <section class="inventory-v2-onboarding" id="inventoryOnboarding">
+          <div class="inv-onboarding-card">
+            <section class="inv-onboarding-main">
+              <span class="inv-setup-badge">
+                <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                Inventory Setup
+              </span>
+
+              <div class="inv-setup-heading">
+                <h1 class="inv-setup-title">Moving to Pulse is now effortless</h1>
+                <p class="inv-setup-desc">
+                  You only need one thing:
+                  <strong>your inventory Excel file. Upload it once, and Pulse automatically transfers your products, quantities, and batches into Aumet.</strong>
+                </p>
+              </div>
+
+              <div class="inv-setup-ctas">
+                <button type="button" class="btn-gradient inv-setup-btn" data-action="upload-inventory">
+                  <span class="material-symbols-outlined text-lg">upload</span>
+                  Go Live with My Inventory
+                </button>
+                <button type="button" class="btn-outline inv-setup-btn" data-action="upload-inventory">
+                  <span class="material-symbols-outlined text-lg">edit_note</span>
+                  Add Products Manually
+                </button>
+              </div>
+
+              <div class="reward-callout w-full">
+                <div class="reward-callout-content">
+                  <div class="reward-callout-icon" aria-hidden="true">
+                    <span class="material-symbols-outlined text-lg text-orange-600">redeem</span>
+                  </div>
+                  <div>
+                    <span class="reward-callout-label">Welcome Reward</span>
+                    <p class="reward-callout-title">
+                      Get <span class="reward-callout-amount">100 SAR</span> when you upload your inventory
+                    </p>
+                    <p class="reward-callout-desc">Added to your wallet when you upload your inventory</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-info-banner inv-pos-prereq">
+                <span class="material-symbols-outlined">point_of_sale</span>
+                <p>Complete inventory setup first — Point of Sales uses your live catalog and cannot run without it.</p>
+              </div>
+            </section>
+
+            <aside class="inv-onboarding-aside">
+              <div class="inv-aside-hero">
+                <p class="inv-aside-label">What happens next</p>
+                <h2 class="inv-aside-title">Your pharmacy goes live instantly</h2>
+                <p class="inv-aside-text">Once your file is uploaded and verified, your inventory is automatically ready inside Pulse.</p>
+              </div>
+
+              <p class="inv-benefits-title">You can immediately:</p>
+              <ul class="inv-benefits-list">
+                <li><span class="material-symbols-outlined">check_circle</span> Start selling directly on Point of Sales</li>
+                <li><span class="material-symbols-outlined">check_circle</span> Start selling through P2P</li>
+                <li><span class="material-symbols-outlined">check_circle</span> Buy products from other pharmacies</li>
+                <li><span class="material-symbols-outlined">check_circle</span> Manage your inventory from one place</li>
+              </ul>
+            </aside>
+
+            <section class="inv-onboarding-steps-wrap">
+              <div class="inv-onboarding-steps">
+                <article class="inv-step-card">
+                  <div class="inv-step-icon"><span class="material-symbols-outlined">upload</span></div>
+                  <h3>File uploaded</h3>
+                  <p>Smart matching</p>
+                </article>
+                <article class="inv-step-card">
+                  <div class="inv-step-icon"><span class="material-symbols-outlined">stars</span></div>
+                  <h3>Inventory ready</h3>
+                  <p>Marketplace activated</p>
+                </article>
+                <article class="inv-step-card">
+                  <div class="inv-step-icon"><span class="material-symbols-outlined">monitoring</span></div>
+                  <h3>Live Monitoring</h3>
+                  <p>Real-time tracking</p>
+                </article>
+              </div>
+
+              <div class="inv-tagline-card">
+                <div class="inv-tagline-body">
+                  <div class="inv-step-icon"><span class="material-symbols-outlined">check_circle</span></div>
+                  <div>
+                    <h3>From upload to live in just a few seconds</h3>
+                    <p>Welcome to Pulse on Aumet.</p>
+                  </div>
+                </div>
+                <span class="inv-tagline-badge">Ready. Set. Grow.</span>
+              </div>
+            </section>
+          </div>
+
+        </section>
+
+
+      </div>
+    </main>
+
+  <script src="onboarding-flow.js"></script>
+</body>
+</html>

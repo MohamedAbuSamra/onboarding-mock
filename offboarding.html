@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="light ltr account-settings-page" lang="en" data-active-tab="cancel">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Account Settings — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'primary-dark': '#008e7d',
+            'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', 'border-card': '#e2e8f0', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen account-settings-page text-text-main" data-active-tab="cancel">
+
+  <header class="cancel-app-bar account-app-bar" id="accountAppBar">
+    <a href="index.html" class="cancel-app-bar__back">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+      Back to welcome
+    </a>
+    <span class="cancel-app-bar__label" id="appBarLabel">
+      <span class="material-symbols-outlined text-base">warning</span>
+      Account closure
+    </span>
+  </header>
+
+  <main class="settings-page py-6 px-4 sm:px-6 lg:px-8">
+    <h1 class="settings-page-title account-page-title">Settings</h1>
+
+    <div class="settings-layout">
+      <aside class="settings-sidebar-card account-sidebar">
+        <label class="settings-search">
+          <span class="material-symbols-outlined text-text-secondary text-lg">search</span>
+          <input type="search" placeholder="Search settings..." aria-label="Search settings"/>
+        </label>
+        <nav class="settings-nav" aria-label="Settings navigation">
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">tune</span> General Settings</a>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">local_pharmacy</span> Pharmacy Information</a>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">inventory_2</span> Inventory Configuration</a>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">point_of_sale</span> POS Settings</a>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">extension</span> Add-ons Management</a>
+          <button type="button" class="settings-nav-item settings-nav-item--danger active" data-account-tab="cancel" aria-current="page">
+            <span class="material-symbols-outlined text-lg">cancel</span>
+            Cancel Subscription
+          </button>
+          <button type="button" class="settings-nav-item settings-nav-item--delete" data-account-tab="delete">
+            <span class="material-symbols-outlined text-lg">person_off</span>
+            Delete My Account
+          </button>
+          <a href="#" class="settings-nav-item settings-nav-item--muted">
+            <span class="material-symbols-outlined text-lg">credit_card</span>
+            Subscription &amp; Billing
+          </a>
+          <a href="#" class="settings-nav-item"><span class="material-symbols-outlined text-lg">storefront</span> Seller Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Cancel subscription panel -->
+      <section class="settings-content-card cancel-content-card account-tab-panel active" data-panel="cancel">
+        <div class="cancel-hero-banner">
+          <div class="cancel-hero-banner__icon">
+            <span class="material-symbols-outlined text-3xl text-white" style="font-variation-settings:'FILL' 1">lock</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="cancel-hero-banner__title">Cancel your Pulse subscription</h2>
+            <p class="cancel-hero-banner__text">Stopping renewal will suspend POS, inventory, and P2P marketplace access after your current billing period ends.</p>
+          </div>
+          <div class="cancel-hero-banner__stat">
+            <span class="text-xs font-medium opacity-90">Access until</span>
+            <span class="text-lg font-bold">Jul 23</span>
+          </div>
+        </div>
+
+        <div class="cancel-warning-strip">
+          <span class="material-symbols-outlined text-lg shrink-0">error</span>
+          <p><strong>This action cannot be undone.</strong> Your pharmacy data remains exportable until suspension.</p>
+        </div>
+
+        <div class="settings-page-header cancel-page-header">
+          <div class="settings-page-header__icon cancel-page-header__icon">
+            <span class="material-symbols-outlined text-white text-xl">credit_card_off</span>
+          </div>
+          <div>
+            <h2 class="settings-page-header__title cancel-page-header__title">Subscription &amp; Billing</h2>
+            <p class="settings-page-header__subtitle">Review your plan before canceling renewal</p>
+          </div>
+        </div>
+
+        <div class="sub-plan-panel cancel-plan-panel">
+          <div class="sub-plan-panel__top">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="text-lg font-semibold text-text-main">Growth Plan</h3>
+                <span class="sub-badge sub-badge--active" id="planBadge">Active</span>
+              </div>
+              <p class="text-sm text-text-secondary mb-1">2 add-ons &amp; 1 extra service</p>
+              <p class="text-sm text-text-secondary">299.00 SAR / month • Billed monthly</p>
+            </div>
+          </div>
+
+          <div class="sub-dates-grid">
+            <div class="sub-date-card cancel-date-card">
+              <div class="flex items-center gap-2 mb-1 text-text-secondary text-sm">
+                <span class="material-symbols-outlined cancel-icon text-lg">event_busy</span>
+                Last day of access
+              </div>
+              <p class="font-semibold text-text-main" id="nextBillingDate">July 23, 2026</p>
+            </div>
+            <div class="sub-date-card cancel-date-card">
+              <div class="flex items-center gap-2 mb-1 text-text-secondary text-sm">
+                <span class="material-symbols-outlined cancel-icon text-lg">account_balance_wallet</span>
+                Wallet balance
+              </div>
+              <p class="font-semibold text-text-main">142.00 SAR</p>
+            </div>
+          </div>
+
+          <ul class="cancel-impact-list">
+            <li><span class="material-symbols-outlined">block</span> POS &amp; inventory operations locked</li>
+            <li><span class="material-symbols-outlined">block</span> P2P marketplace buying &amp; selling disabled</li>
+            <li><span class="material-symbols-outlined">block</span> Staff user access revoked</li>
+            <li><span class="material-symbols-outlined">download</span> Export data before suspension (recommended)</li>
+          </ul>
+
+          <div class="cancel-actions" id="cancelRenewalWrap">
+            <button type="button" class="cancel-btn-primary" id="cancelRenewalBtn">
+              <span class="material-symbols-outlined text-lg">cancel</span>
+              Cancel Subscription Renewal
+            </button>
+            <a href="index.html" class="cancel-btn-secondary">Keep my subscription</a>
+          </div>
+
+          <div class="sub-canceled-note cancel-success-note hidden" id="canceledNote" role="status">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <p>Renewal canceled. Access continues until <strong id="accessEndDate">July 23, 2026</strong>, then your account moves to suspended state.</p>
+          </div>
+        </div>
+
+        <details class="cancel-details">
+          <summary>Payment method &amp; billing history</summary>
+          <div class="cancel-details__body">
+            <div class="sub-payment-card sub-payment-card--muted">
+              <div class="relative flex flex-wrap items-center gap-4">
+                <div class="sub-payment-card__brand">VISA</div>
+                <div class="flex-1 text-white min-w-[10rem]">
+                  <p class="text-base font-semibold mb-0.5">Visa ending in ****4242</p>
+                  <p class="text-sm opacity-80">Expires 08/28</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Delete account panel -->
+      <section class="settings-content-card delete-content-card account-tab-panel" data-panel="delete">
+        <div class="delete-hero-banner">
+          <div class="delete-hero-banner__icon">
+            <span class="material-symbols-outlined text-4xl text-white" style="font-variation-settings:'FILL' 1">delete_forever</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h2 class="delete-hero-banner__title">Delete your Pulse account permanently</h2>
+            <p class="delete-hero-banner__text">This removes your pharmacy workspace, user access, and cloud data after the legal retention period. This cannot be undone.</p>
+          </div>
+        </div>
+
+        <div class="delete-warning-strip">
+          <span class="material-symbols-outlined text-xl shrink-0">report</span>
+          <p><strong>Permanent action.</strong> Export inventory, sales, and wallet records before deleting. Cancel your subscription first if still active.</p>
+        </div>
+
+        <div class="settings-page-header delete-page-header">
+          <div class="settings-page-header__icon delete-page-header__icon">
+            <span class="material-symbols-outlined text-white text-xl">person_off</span>
+          </div>
+          <div>
+            <h2 class="settings-page-header__title delete-page-header__title">Delete My Account</h2>
+            <p class="settings-page-header__subtitle">Al Noor Pharmacy · Dr. Sarah Al-Rashid</p>
+          </div>
+        </div>
+
+        <div class="delete-checklist" id="deleteChecklist">
+          <label class="delete-check-item">
+            <input type="checkbox" id="checkExport"/>
+            <div>
+              <p class="font-bold text-sm">I exported my pharmacy data</p>
+              <p class="text-xs text-text-secondary">Inventory, POS invoices, P2P orders, wallet statement</p>
+            </div>
+          </label>
+          <label class="delete-check-item">
+            <input type="checkbox" id="checkSubscription"/>
+            <div>
+              <p class="font-bold text-sm">I canceled subscription renewal (or it already ended)</p>
+              <p class="text-xs text-text-secondary"><button type="button" class="text-red-700 font-semibold hover:underline" data-account-tab="cancel">Cancel subscription</button> if still active</p>
+            </div>
+          </label>
+          <label class="delete-check-item">
+            <input type="checkbox" id="checkUnderstand"/>
+            <div>
+              <p class="font-bold text-sm">I understand this permanently deletes my account</p>
+              <p class="text-xs text-text-secondary">All staff logins, listings, and settings will be removed</p>
+            </div>
+          </label>
+        </div>
+
+        <ul class="cancel-impact-list delete-impact-list">
+          <li><span class="material-symbols-outlined">delete</span> Pharmacy profile &amp; legal documents erased</li>
+          <li><span class="material-symbols-outlined">delete</span> Inventory, POS history &amp; reports removed from cloud</li>
+          <li><span class="material-symbols-outlined">delete</span> P2P listings and marketplace presence removed</li>
+          <li><span class="material-symbols-outlined">delete</span> All user accounts for this pharmacy revoked</li>
+        </ul>
+
+        <div class="cancel-actions delete-actions" id="deleteActions">
+          <button type="button" class="delete-btn-primary" id="deleteAccountBtn" disabled>
+            <span class="material-symbols-outlined text-lg">delete_forever</span>
+            Delete my account permanently
+          </button>
+          <a href="index.html" class="cancel-btn-secondary">Keep my account</a>
+        </div>
+
+        <div class="delete-success-panel hidden" id="deleteSuccess" role="status">
+          <span class="material-symbols-outlined text-5xl text-red-700 mb-3">check_circle</span>
+          <h3 class="text-xl font-bold text-red-900 mb-2">Account deletion scheduled</h3>
+          <p class="text-sm text-text-secondary max-w-md mx-auto mb-4">Your request is queued. Pulse will email a confirmation and complete deletion after the retention window.</p>
+          <a href="index.html" class="cancel-btn-secondary inline-flex">Return to welcome</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="cancelDialog" class="confirm-dialog confirm-dialog--danger hidden" role="dialog" aria-modal="true" aria-labelledby="cancelDialogTitle">
+    <div class="confirm-dialog__backdrop" data-close-dialog></div>
+    <div class="confirm-dialog__card confirm-dialog__card--danger">
+      <div class="confirm-dialog__danger-icon">
+        <span class="material-symbols-outlined text-3xl text-white">warning</span>
+      </div>
+      <h2 id="cancelDialogTitle" class="confirm-dialog__title">Cancel subscription renewal?</h2>
+      <p class="confirm-dialog__message">Are you sure you want to cancel your subscription renewal? This action cannot be undone. Pulse services will stop after <strong>July 23, 2026</strong>.</p>
+      <div class="confirm-dialog__actions confirm-dialog__actions--stack">
+        <button type="button" class="confirm-dialog__confirm" id="confirmCancelBtn">Yes, cancel renewal</button>
+        <button type="button" class="confirm-dialog__cancel" data-close-dialog>Keep subscription</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="deleteDialog" class="confirm-dialog confirm-dialog--danger hidden" role="dialog" aria-modal="true" aria-labelledby="deleteDialogTitle">
+    <div class="confirm-dialog__backdrop" data-close-delete></div>
+    <div class="confirm-dialog__card confirm-dialog__card--danger delete-dialog-card">
+      <div class="confirm-dialog__danger-icon delete-dialog-icon">
+        <span class="material-symbols-outlined text-3xl text-white">delete_forever</span>
+      </div>
+      <h2 id="deleteDialogTitle" class="confirm-dialog__title">Delete account permanently?</h2>
+      <p class="confirm-dialog__message">All pharmacy data will be scheduled for permanent deletion. Staff will lose access immediately. This cannot be undone.</p>
+      <div class="confirm-dialog__actions confirm-dialog__actions--stack">
+        <button type="button" class="confirm-dialog__confirm delete-dialog-confirm" id="confirmDeleteBtn">Yes, delete my account</button>
+        <button type="button" class="confirm-dialog__cancel" data-close-delete>Keep my account</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsToast" class="app-toast hidden" role="status"></div>
+  <script src="account-settings.js"></script>
+</body>
+</html>

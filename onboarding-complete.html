@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inventory Complete — Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6', 'text-main': '#3c495a', 'text-secondary': '#808894',
+            card: '#ffffff', border: '#e9ecef', 'border-card': '#e2e8f0', layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+          spacing: { 'container-padding': '40px', gutter: '24px', 'card-gap': '32px' },
+          fontSize: {
+            display: ['2.75rem', { lineHeight: '1.1', fontWeight: '700' }],
+            'headline-lg': ['2rem', { fontWeight: '700' }],
+            'headline-md': ['1.5rem', { fontWeight: '600' }],
+            'label-caps': ['11px', { letterSpacing: '0.08em', fontWeight: '700' }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-layout text-text-main min-h-screen flex flex-col tonal-layer has-optional-banner">
+
+  <header class="bg-card/90 backdrop-blur border-b border-border sticky top-0 z-50">
+    <div class="flex justify-between items-center px-6 lg:px-10 py-4">
+      <a href="index.html" class="flex items-center gap-2 text-primary font-bold text-sm hover:opacity-80 transition-opacity">
+        <span class="material-symbols-outlined text-lg">arrow_back</span>
+        Back
+      </a>
+      <a href="onboarding.html" class="btn-text-demo text-sm font-semibold whitespace-nowrap" data-action="reset-demo">Try upload again</a>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto min-w-0">
+    <div class="onboarding-shell max-w-[1100px] mx-auto px-6 lg:px-10 py-8 lg:py-10 pb-28">
+      <section class="inventory-v2-onboarding is-complete">
+        <div class="inv-onboarding-card inv-onboarding-card--complete">
+          <section class="inv-onboarding-main">
+            <span class="inv-setup-badge inv-setup-badge--complete">
+              <span class="material-symbols-outlined text-sm">check_circle</span>
+              Setup Complete
+            </span>
+            <div class="inv-setup-heading">
+              <h1 class="inv-setup-title">Your inventory is live on Pulse</h1>
+              <p class="inv-setup-desc">
+                Stock synced and verified. You can sell on <strong>Point of Sales</strong>, trade on <strong>P2P</strong>, and manage everything from one place.
+              </p>
+            </div>
+            <div class="reward-callout w-full reward-callout--unlocked">
+              <div class="reward-callout-content">
+                <div class="reward-callout-icon" aria-hidden="true">
+                  <span class="material-symbols-outlined text-lg text-orange-600">redeem</span>
+                </div>
+                <div>
+                  <span class="reward-callout-label">Reward unlocked</span>
+                  <p class="reward-callout-title">
+                    <span class="reward-callout-amount">100 SAR</span> added to your Aumet wallet
+                  </p>
+                  <p class="reward-callout-desc">Use it to buy from other pharmacies on P2P marketplace</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="inv-onboarding-aside">
+            <div class="inv-aside-hero">
+              <p class="inv-aside-label">Onboarding status</p>
+              <h2 class="inv-aside-title">You're ready to grow</h2>
+              <p class="inv-aside-text">Inventory onboarding is done. Profile and POS are optional — set them up from the banner below.</p>
+            </div>
+            <p class="inv-benefits-title">Now unlocked:</p>
+            <ul class="inv-benefits-list">
+              <li><span class="material-symbols-outlined">check_circle</span> Point of Sales</li>
+              <li><span class="material-symbols-outlined">check_circle</span> P2P marketplace</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Real-time stock tracking</li>
+              <li><span class="material-symbols-outlined">check_circle</span> Smart restock alerts</li>
+            </ul>
+          </aside>
+
+          <section class="inv-onboarding-steps-wrap">
+            <div class="inv-onboarding-steps">
+              <article class="inv-step-card inv-step-card--done">
+                <div class="inv-step-icon inv-step-icon--done"><span class="material-symbols-outlined">upload</span></div>
+                <h3>File uploaded</h3>
+                <p>Complete</p>
+              </article>
+              <article class="inv-step-card inv-step-card--done">
+                <div class="inv-step-icon inv-step-icon--done"><span class="material-symbols-outlined">stars</span></div>
+                <h3>Inventory ready</h3>
+                <p>Complete</p>
+              </article>
+              <article class="inv-step-card inv-step-card--done">
+                <div class="inv-step-icon inv-step-icon--done"><span class="material-symbols-outlined">monitoring</span></div>
+                <h3>Live monitoring</h3>
+                <p>Active</p>
+              </article>
+            </div>
+            <div class="inv-tagline-card inv-tagline-card--complete">
+              <div class="inv-tagline-body">
+                <div class="inv-step-icon inv-step-icon--done"><span class="material-symbols-outlined">celebration</span></div>
+                <div>
+                  <h3>Onboarding complete — welcome to Pulse</h3>
+                  <p>Your pharmacy is integrated on Aumet.</p>
+                </div>
+              </div>
+              <span class="inv-tagline-badge inv-tagline-badge--complete">Live. Sell. Grow.</span>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="onboardingToast" class="onboarding-toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="optional-setup-banner" id="optionalSetupBanner" role="region" aria-label="Optional next steps">
+    <div class="optional-setup-banner__inner">
+      <div class="optional-setup-banner__text">
+        <div class="optional-setup-banner__icon" aria-hidden="true">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">check_circle</span>
+        </div>
+        <div class="optional-setup-banner__copy">
+          <span class="optional-setup-banner__eyebrow">Next steps — optional</span>
+          <p class="optional-setup-banner__title">Inventory is live — you're ready to sell</p>
+          <p class="optional-setup-banner__desc">Start selling on Point of Sales now, or optionally complete your profile and POS settings first.</p>
+        </div>
+      </div>
+      <div class="optional-setup-banner__actions">
+        <button type="button" class="optional-setup-banner__btn optional-setup-banner__btn--sell" data-action="go-pos">
+          <span class="material-symbols-outlined">point_of_sale</span>
+          Start selling
+        </button>
+        <button type="button" class="optional-setup-banner__btn optional-setup-banner__btn--primary" data-optional="profile">
+          <span class="material-symbols-outlined">local_pharmacy</span>
+          Complete profile
+        </button>
+        <button type="button" class="optional-setup-banner__btn optional-setup-banner__btn--outline" data-optional="pos">
+          <span class="material-symbols-outlined">settings</span>
+          POS settings
+        </button>
+        <button type="button" class="optional-setup-banner__btn optional-setup-banner__btn--skip" data-action="go-dashboard">
+          Skip to dashboard
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="onboarding-complete.js"></script>
+</body>
+</html>

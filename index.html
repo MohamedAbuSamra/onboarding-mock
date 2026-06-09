@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="light ltr" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#04bca6',
+            'primary-dark': '#008e7d',
+            'text-main': '#3c495a',
+            'text-secondary': '#808894',
+            card: '#ffffff',
+            border: '#e9ecef',
+            'border-card': '#e2e8f0',
+            layout: '#f8f9fa'
+          },
+          fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col tonal-layer">
+
+  <main class="flex-1">
+    <div class="max-w-[1060px] mx-auto px-6 py-10 lg:py-12">
+
+      <!-- Hero — live welcome copy -->
+      <section class="mb-8">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-pulse-gradient flex items-center justify-center shadow-lg p-2.5">
+            <img src="assets/pulse-icon.svg" alt="" class="w-full h-full object-contain" aria-hidden="true"/>
+          </div>
+          <div>
+            <h1 class="welcome-title">Welcome to Pulse!</h1>
+            <div class="welcome-title-underline" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="text-[15px] text-text-secondary leading-relaxed mb-4">
+          You're all set. Run inventory, point of sale, and marketplace from one workspace — start with guided setup or explore the demo.
+        </p>
+
+        <!-- Welcome reward — matches inventory v2 RewardCallout pattern -->
+        <div class="reward-callout w-full" role="status" aria-live="polite">
+          <div class="reward-callout-content">
+            <div class="reward-callout-icon" aria-hidden="true">
+              <span class="material-symbols-outlined text-lg text-orange-600">redeem</span>
+            </div>
+            <div class="reward-callout-body">
+              <span class="reward-callout-label">Welcome Reward</span>
+              <p class="reward-callout-title">
+                <span class="reward-callout-amount" id="welcomeRewardAmount">100 SAR</span>
+                gifted to your wallet for creating your Pulse account
+              </p>
+              <p class="reward-callout-desc">
+                Use it to purchase products from other pharmacies on P2P. Complete onboarding to unlock more rewards.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+        <article class="welcome-card rounded-2xl p-5 border shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-subtle-gradient flex items-center justify-center text-primary mb-3">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">inventory_2</span>
+          </div>
+          <h2 class="font-bold text-text-main mb-1.5">Inventory Management</h2>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            Real-time stock tracking, predictive restock alerts, and multi-location drug distribution control.
+          </p>
+        </article>
+        <article class="welcome-card rounded-2xl p-5 border shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-subtle-gradient flex items-center justify-center text-primary mb-3">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">point_of_sale</span>
+          </div>
+          <h2 class="font-bold text-text-main mb-1.5">Point of Sale (POS)</h2>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            Clinical-integrated checkout. Instant insurance verification and digital prescription matching.
+          </p>
+        </article>
+        <article class="p2p-card welcome-card rounded-2xl p-5 shadow-sm text-white relative overflow-hidden">
+          <div class="p2p-watermark absolute top-0 right-0 w-32 h-32 sm:w-36 sm:h-36 opacity-50 pointer-events-none" aria-hidden="true"></div>
+          <div class="p2p-hub-drawing absolute top-3 right-3 opacity-20 pointer-events-none" aria-hidden="true">
+            <span class="material-symbols-outlined text-white text-5xl sm:text-6xl" style="font-variation-settings:'FILL' 1">hub</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-3 relative z-10">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">storefront</span>
+          </div>
+          <h2 class="font-bold mb-1.5 relative z-10">P2P Marketplace</h2>
+          <p class="text-sm text-white/85 leading-relaxed relative z-10">
+            Secure pharmacy-to-pharmacy exchange for surplus stock and specialized medicines.
+          </p>
+        </article>
+      </section>
+
+      <!-- Onboarding — minimal strip -->
+      <section class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 bg-card rounded-2xl border border-border-card shadow-sm">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="material-symbols-outlined text-primary shrink-0" style="font-variation-settings:'FILL' 1">rocket_launch</span>
+          <div>
+            <p class="font-bold text-sm text-text-main">Inventory Onboarding</p>
+            <p class="text-xs text-text-secondary">Upload your stock to go live — profile &amp; POS are optional after</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="startOnboardingBtn" class="btn-gradient flex items-center gap-1.5 px-6 py-2.5 rounded-full text-sm font-bold whitespace-nowrap">
+            <span class="material-symbols-outlined text-lg">rocket_launch</span>
+            Start Onboarding
+          </button>
+          <button id="skipOnboardingBtn" class="btn-text-demo text-sm whitespace-nowrap font-semibold">I'll Set Up Later</button>
+        </div>
+      </section>
+
+      <!-- Demo — prominent CTA -->
+      <section class="bg-subtle-gradient rounded-2xl border-2 border-primary/20 px-5 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div class="flex items-start gap-3 max-w-lg">
+          <span class="material-symbols-outlined text-primary text-2xl shrink-0 mt-0.5" style="font-variation-settings:'FILL' 1">science</span>
+          <div>
+            <h3 class="font-bold text-text-main mb-1">Demo Mode</h3>
+            <p class="text-sm text-text-secondary leading-relaxed">
+              Test every feature with pre-loaded mock data — safe sandbox, no production impact.
+            </p>
+          </div>
+        </div>
+        <button id="enterDemoBtn" class="btn-demo-cta flex items-center justify-center gap-2 px-7 py-3 rounded-full text-sm font-bold whitespace-nowrap shrink-0 w-full sm:w-auto">
+          <span class="material-symbols-outlined text-lg">open_in_new</span>
+          Explore Demo Pulse Now
+        </button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Skip onboarding popup -->
+  <div id="skipPopup" class="skip-popup hidden" role="dialog" aria-modal="true" aria-labelledby="skipPopupTitle">
+    <div class="skip-popup__backdrop" data-close-skip></div>
+    <div class="skip-popup__card">
+      <button type="button" id="skipPopupXBtn" class="skip-popup__close" aria-label="Close dialog">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+      <div class="skip-popup__header">
+        <div class="skip-popup__icon">
+          <span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings:'FILL' 1">science</span>
+        </div>
+        <h2 id="skipPopupTitle" class="skip-popup__title">Try Demo Mode first</h2>
+      </div>
+      <p class="skip-popup__text">
+        For the best experience of Pulse as a full system — Inventory, POS, and Marketplace working together — explore <strong>Demo Mode</strong> with pre-loaded mock data.
+      </p>
+      <p class="skip-popup__hint">No real patient records. Safe to experiment anytime.</p>
+      <div class="skip-popup__actions">
+        <button id="skipPopupDemoBtn" class="btn-gradient flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-bold w-full">
+          <span class="material-symbols-outlined text-lg">open_in_new</span>
+          Explore Demo Pulse Now
+        </button>
+        <button type="button" id="skipPopupCloseBtn" class="skip-popup__dismiss w-full">Continue to Pulse</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-5 px-6 border-t border-border">
+    <div class="max-w-[1060px] mx-auto flex flex-wrap justify-between items-center gap-2 text-xs text-text-secondary">
+      <span>© 2024 Pulse Pharmacy Systems</span>
+      <nav class="flex gap-4">
+        <a href="#" class="hover:text-primary transition-colors">Privacy</a>
+        <a href="#" class="hover:text-primary transition-colors">Terms</a>
+        <a href="#" class="hover:text-primary transition-colors">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>
